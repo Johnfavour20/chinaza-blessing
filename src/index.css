@@ -87,6 +87,7 @@ body {
   color: var(--color-slate-700);
   line-height: 1.6;
   font-size: var(--text-base);
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -1706,4 +1707,356 @@ button {
   font-size: var(--text-xs);
   flex-wrap: wrap;
   gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .section-padding {
+    padding: 48px 0;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .navbar-fixed {
+    padding: 12px 0;
+  }
+
+  .hero-wrapper {
+    padding-top: 92px;
+    padding-bottom: 64px;
+  }
+
+  .hero-content-grid {
+    gap: 12px;
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 8vw, 2.625rem);
+  }
+
+  .hero-subheadline {
+    font-size: var(--text-base);
+  }
+
+  .hero-quick-contacts {
+    gap: 12px 18px;
+  }
+
+  .contact-pill-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-right {
+    margin-top: 20px;
+  }
+
+  .hero-portrait-stage {
+    max-width: 340px;
+  }
+
+  .hero-yellow-circle {
+    width: min(76vw, 270px);
+    height: min(76vw, 270px);
+  }
+
+  .floating-badge-top {
+    right: 0;
+    max-width: calc(100% - 12px);
+  }
+
+  .floating-experience-card {
+    left: 0;
+    min-width: 0;
+  }
+
+  .workflow-section {
+    padding-top: 36px;
+    padding-bottom: 48px;
+  }
+
+  .workflow-cards-grid {
+    gap: 16px;
+  }
+
+  .workflow-card {
+    padding: 24px 20px;
+  }
+
+  .services-showcase-layout {
+    gap: 20px;
+  }
+
+  .services-preview-panel {
+    min-height: 0;
+    padding: 22px 18px;
+  }
+
+  .mini-chart-header {
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .deliverables-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card-full {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-img-box {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-details-content {
+    min-width: 0;
+    padding: 24px 20px;
+  }
+
+  .project-preview-img {
+    display: block;
+  }
+
+  .project-action-buttons {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .project-action-buttons > button {
+    width: 100%;
+  }
+
+  .timeline-item {
+    padding-left: 42px;
+  }
+
+  .timeline-line {
+    left: 14px;
+  }
+
+  .timeline-bullet {
+    left: 7px;
+  }
+
+  .timeline-card {
+    padding: 20px 16px;
+  }
+
+  .timeline-location {
+    flex-wrap: wrap;
+  }
+
+  .education-box {
+    padding: 24px 20px;
+  }
+
+  .skills-tabs {
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .skill-tab-btn {
+    max-width: 100%;
+  }
+
+  .contact-layout-grid {
+    gap: 28px;
+  }
+
+  .contact-info-col h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .contact-card-item {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .contact-detail-value {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-form-panel {
+    padding: 24px 20px;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .modal-backdrop {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .modal-content-card {
+    max-height: calc(100dvh - 24px);
+  }
+
+  .modal-body {
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .navbar-fixed .nav-logo {
+    font-size: var(--text-base);
+  }
+
+  .btn-nav-cta {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    padding: 8px;
+  }
+
+  .mobile-drawer {
+    top: 60px;
+    left: 12px;
+    right: 12px;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+  }
+
+  .hero-badge-clean {
+    font-size: 0.6875rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.75rem, 9vw, 2.25rem);
+  }
+
+  .hero-buttons {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-buttons > * {
+    width: 100%;
+  }
+
+  .hero-quick-contacts {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .floating-badge-top {
+    padding: 6px 10px;
+  }
+
+  .floating-badge-top .badge-sub {
+    font-size: 0.625rem;
+  }
+
+  .floating-experience-card {
+    padding: 12px 14px;
+  }
+
+  .services-preview-panel {
+    padding: 18px 14px;
+  }
+
+  .preview-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .preview-kpi-block {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .preview-kpi-main {
+    font-size: var(--text-2xl);
+  }
+
+  .mini-chart-card {
+    padding: 14px 12px;
+  }
+
+  .project-details-content {
+    padding: 20px 16px;
+  }
+
+  .project-kpi-grid {
+    gap: 8px;
+  }
+
+  .project-kpi-card {
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .project-kpi-num {
+    overflow-wrap: anywhere;
+  }
+
+  .timeline-date-badge {
+    white-space: normal;
+  }
+
+  .contact-card-item {
+    flex-wrap: wrap;
+  }
+
+  .contact-card-item > div:nth-child(2) {
+    min-width: 0;
+  }
+
+  .contact-card-item .btn-secondary-subtle {
+    margin-left: auto;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .footer-bottom-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .modal-body {
+    padding: 22px 14px;
+  }
+
+  .modal-body .consult-form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+
+  .modal-body > div[style*="display: flex"][style*="border-bottom"] {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 8px;
+  }
 }

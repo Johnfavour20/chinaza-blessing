@@ -97,7 +97,7 @@ export default function ConsultationModal({ isOpen, onClose }) {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+              <div className="consult-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div className="form-group-item">
                   <label className="form-label" htmlFor="consult-email">Email Address *</label>
                   <input
@@ -123,7 +123,7 @@ export default function ConsultationModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '12px' }}>
+              <div className="consult-form-grid" style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '12px' }}>
                 <div className="form-group-item">
                   <label className="form-label" htmlFor="consult-topic">Discussion Topic</label>
                   <select
