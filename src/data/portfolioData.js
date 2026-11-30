@@ -270,6 +270,18 @@ ORDER BY total_revenue DESC;`
       image: "/assets/Screenshot 2026-11-09 153842.png",
       summary: "Analyzed Kora's 2025 order data with PostgreSQL and SQL, then built an interactive Power BI dashboard to examine sales, delivery statuses, and cancellation patterns.",
       businessOverview: "Kora's dataset covers customers, products, branches, sales channels, orders, and deliveries. Orders come through Account Manager, Branch Counter, Contract, and Online channels.",
+      businessProblem: "Management needed a clearer understanding of 2025 order performance and cancellation patterns. The available order records needed to be turned into useful information showing order value, delivery status, cancellation causes, branch and channel performance, and monthly changes.",
+      objectives: [
+        "Analyse overall order performance for 2025.",
+        "Identify trends in monthly order value and order volume.",
+        "Examine cancellation patterns across branches and sales channels.",
+        "Identify the major reasons for order cancellations.",
+        "Calculate cancelled order value and its percentage of total order value.",
+        "Review delivery statuses and outstanding pending orders.",
+        "Present the findings in an interactive dashboard.",
+        "Provide practical recommendations based on the analysis."
+      ],
+      solutionApproach: "The project was completed using PostgreSQL, SQL, Power BI, DAX, and Power Query. SQL aggregation functions such as COUNT, SUM, and DISTINCT COUNT were used to summarize the data, while DAX supported the interactive KPIs and Power BI visuals.",
       businessQuestions: [
         "How many orders were placed, and what value did they generate?",
         "How many orders were delivered, cancelled, pending, or partially delivered?",
@@ -278,6 +290,7 @@ ORDER BY total_revenue DESC;`
         "How much order value is lost through cancellations?",
         "How does order activity and value change month to month?"
       ],
+      dataSource: "The dataset was provided through a Data Analytics Community as part of a practical learning activity. It contains information about orders, customers, products, branches, sales channels, and deliveries.",
       datasetInfo: "The Kora 2025 dataset was provided through a Data Analytics Community learning activity. It contains six tables covering orders, order lines, products, branches, customers, and deliveries.",
       dataDictionary: [
         "Orders: order ID and date, customer and branch IDs, channel, promised delivery date, status, and cancellation reasons.",

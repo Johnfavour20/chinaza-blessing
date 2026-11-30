@@ -191,6 +191,115 @@ function ParchPoseyDocumentation({ project }) {
   );
 }
 
+function KoraDocumentation({ project }) {
+  return (
+    <div className="kora-documentation">
+      <section className="project-doc-section">
+        <h3>1. Project Overview</h3>
+        <p>{project.summary}</p>
+        <p>{project.businessOverview}</p>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>2. Business Background</h3>
+        <p>{project.businessOverview}</p>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>3. Problem Statement</h3>
+        <p>{project.businessProblem}</p>
+        <ul className="timeline-bullets-list">
+          {project.businessQuestions.map((question) => (
+            <li key={question}>{question}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>4. Project Objectives</h3>
+        <ol className="timeline-bullets-list">
+          {project.objectives.map((objective) => (
+            <li key={objective}>{objective}</li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>5. Solution and Approach</h3>
+        <p>{project.solutionApproach}</p>
+        <h4>Power BI Dashboard</h4>
+        <p>The interactive dashboard is titled <strong>Kora Sales Performance, Demand &amp; Cancellation Analysis – 2025</strong>.</p>
+        <p>It includes the Total Orders, Total Order Value, Cancelled Value, and Cancelled Orders KPIs, plus top categories, cancellation reasons, monthly order value, cancelled value by branch, cancelled-value percentage by branch, and a status slicer.</p>
+        <h4>Dashboard Preview</h4>
+        <div className="modal-img-container">
+          <img
+            src={project.image}
+            alt={project.title}
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+          />
+        </div>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>6. Data Source</h3>
+        <p>{project.dataSource}</p>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>7. Data Tables and Columns</h3>
+        <p>{project.datasetInfo}</p>
+        <ul className="timeline-bullets-list">
+          {project.dataDictionary.map((table) => (
+            <li key={table}>{table}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>8. Data Cleaning and Preparation</h3>
+        <ul className="timeline-bullets-list">
+          {project.dataPreparation.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>9. Key Findings</h3>
+        <div className="project-kpi-grid">
+          {project.kpis.map((kpi) => (
+            <div key={kpi.label} className="project-kpi-card">
+              <div className="project-kpi-label">{kpi.label}</div>
+              <div className="project-kpi-num">{kpi.value}</div>
+            </div>
+          ))}
+        </div>
+        <ul className="timeline-bullets-list">
+          {project.insights.map((insight) => (
+            <li key={insight}>{insight}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>10. Recommendations</h3>
+        <ul className="timeline-bullets-list">
+          {project.recommendations.map((recommendation) => (
+            <li key={recommendation}>{recommendation}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>11. Conclusion</h3>
+        <p>The Kora 2025 analysis provides insight into order performance, customer demand, delivery status, and cancellation patterns across the business.</p>
+        <p>The findings show that cancellations are not evenly distributed. Lagos accounts for the largest share of cancelled order value, while credit holds represent the leading cancellation reason by order count.</p>
+        <p>Using SQL to analyse the data and Power BI to present the findings gives management a clearer view of performance and areas requiring attention. The recommendations focus on reducing cancellations, improving stock availability, strengthening credit processes, and monitoring pending orders.</p>
+      </section>
+    </div>
+  );
+}
+
 export default function ProjectModal({ project, onClose }) {
   const [activeTab, setActiveTab] = useState('overview');
   const [copiedIndex, setCopiedIndex] = useState(null);
@@ -226,7 +335,9 @@ export default function ProjectModal({ project, onClose }) {
                 ? 'Documentation Of Global Superstore'
                 : project.id === 'parch-posey'
                   ? 'Documentation Of Parch and Posey'
-                  : project.title}
+                  : project.id === 'kora-sales-analysis'
+                    ? 'Documentation Of Kora 2025 Sales, Demand & Cancellation Analysis'
+                    : project.title}
             </h2>
             <div style={{ color: 'var(--color-primary-700)', fontWeight: 'var(--weight-semibold)', fontSize: 'var(--text-xs)', marginTop: '4px' }}>
               {project.role} • {project.period}
@@ -237,6 +348,8 @@ export default function ProjectModal({ project, onClose }) {
             <GlobalSuperstoreDocumentation project={project} />
           ) : project.id === 'parch-posey' ? (
             <ParchPoseyDocumentation project={project} />
+          ) : project.id === 'kora-sales-analysis' ? (
+            <KoraDocumentation project={project} />
           ) : (
             <>
           {/* Dashboard Preview Image */}
