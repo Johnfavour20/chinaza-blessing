@@ -37,7 +37,7 @@ export default function Hero({ onOpenConsultation }) {
               initial="hidden"
               animate="visible"
             >
-              Data Analytics and Financial Reporting
+              Data Analytics and Financial Reporting specialist
             </motion.span>
 
             <motion.h1
@@ -47,7 +47,7 @@ export default function Hero({ onOpenConsultation }) {
               initial="hidden"
               animate="visible"
             >
-              Transforming Complex Datasets into Structured Financial Intelligence
+              I Transform Complex Datasets into Structured Financial Intelligence
             </motion.h1>
 
             <motion.p

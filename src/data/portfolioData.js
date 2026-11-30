@@ -138,7 +138,7 @@ export const portfolioData = {
       period: "08/2026",
       badge: "Featured Analytics Project",
       image: "/Screenshot 2026-10-02 092719.png",
-      summary: "Cleaned Global Superstore sales data and built a Power BI dashboard to analyze category, sub-category, state, and time-based performance, including a seven-day sales forecast.",
+      summary: "This project studies Global Superstore sales performance and forecasts sales for the next seven days. I cleaned the data and built a Power BI dashboard showing sales by category, sub-category, state, and time, along with the forecast.",
       businessOverview: "Global Superstore is a retail company selling Technology, Furniture, and Office Supplies to customers across the United States.",
       businessQuestions: [
         "How much has the business sold, and how many orders and customers does it have?",
@@ -148,19 +148,20 @@ export const portfolioData = {
         "Which states sell the most?",
         "What are sales expected to look like over the next seven days?"
       ],
-      datasetInfo: "Sales records for Global Superstore, downloaded from Kaggle.",
+      datasetInfo: "The dataset was downloaded from Kaggle and contains sales records for Global Superstore.",
       dataPreparation: [
-        "Renamed column headings to make fields easier to understand and use.",
-        "Arranged the data into a consistent layout for charting and filtering.",
-        "Removed duplicate records to avoid counting sales more than once.",
-        "Handled missing values to reduce gaps in totals and averages."
+        "Renamed the headings to make them clear and easy to understand and use.",
+        "Arranged the data into a tidy, consistent layout so charts and filters group records correctly.",
+        "Removed duplicate records to prevent the same sale from being counted more than once.",
+        "Handled missing values to prevent gaps from distorting sales totals and averages."
       ],
-      tools: ["Power BI", "DAX", "Data Modeling", "Excel", "Data Visualization"],
+      tools: ["Power BI"],
+      toolsDescription: "Power BI was used to clean the data, build the dashboard, and create the seven-day sales forecast.",
       kpis: [
-        { label: "Total Sales", value: "$2.26M", change: "+5.2%" },
-        { label: "Total Orders", value: "4,922", change: "+3.8%" },
-        { label: "Active Customers", value: "793", change: "Global" },
-        { label: "Avg. Order Value", value: "$459.48", change: "Optimal" }
+        { label: "Total Sales", value: "$2.26M", description: "The total money made. It shows how big the business is." },
+        { label: "Total Orders", value: "4,922", description: "The number of orders placed. It shows how often customers buy." },
+        { label: "Total Customers", value: "793", description: "The number of customers. It shows the size of the customer base." },
+        { label: "Average Sales per Order", value: "$459.48", description: "The average spent per order. It shows how much each order is worth." }
       ],
       highlights: [
         "Cleaned and prepared the sales data in Power BI before building the report.",
@@ -168,13 +169,14 @@ export const portfolioData = {
         "Created a seven-day sales forecast to support near-term planning."
       ],
       insights: [
-        "Technology led category sales with $827.46K (36.59%), followed by Furniture at $728.66K (32.22%) and Office Supplies at $705.42K (31.19%).",
-        "Phones and Chairs were the top-selling sub-categories, while Bookcases and Copiers were at the lower end.",
-        "The dashboard summarized $2.26M in sales across 4,922 orders and 793 customers, with average sales of $459.48 per order."
+        "Phones and Chairs were the top-performing sub-categories, generating the highest sales, while Bookcases and Copiers were at the lower end.",
+        "Technology led category sales at $827.46K (36.59%), followed by Furniture at $728.66K (32.22%) and Office Supplies at $705.42K (31.19%). The distribution was fairly balanced across the three categories.",
+        "The 793 customers placed 4,922 orders at an average of $459.48 per order, suggesting healthy, consistent spending."
       ],
       recommendations: [
-        "Continue investing in Technology while maintaining attention across Furniture and Office Supplies, whose sales were relatively balanced.",
-        "Use state-level performance to identify where targeted marketing could have the greatest impact."
+        "Continue investing in Technology to sustain its slight lead.",
+        "Maintain attention across all three categories, since Furniture and Office Supplies had sales close to Technology.",
+        "Analyze state-level performance to identify where targeted marketing could have the greatest impact."
       ]
     },
     {
@@ -184,8 +186,10 @@ export const portfolioData = {
       period: "06/2026",
       badge: "PostgreSQL & Power BI Capstone",
       image: "/assets/Screenshot 2026-10-01 082706.png",
-      summary: "Used SQL to answer ten commercial sales questions across five relational tables, then presented the findings in a Power BI dashboard.",
-      businessOverview: "Parch & Posey is a paper company that sells standard, gloss, and poster paper across the Northeast, Southeast, West, and Midwest regions.",
+      summary: "This project studies the sales performance of Parch & Posey, a paper company. I answered ten business questions with SQL queries and presented the results in a Power BI dashboard. The dataset has five tables: accounts, orders, region, sales reps, and web events.",
+      businessOverview: "Parch & Posey sells standard, gloss, and poster paper across the Northeast, Southeast, West, and Midwest. Its top customers by revenue include EOG Resources, Mosaic, IBM, and General Dynamics.",
+      businessProblem: "The goal was to understand overall sales performance and customer behavior. There was no single reported problem, so I developed ten questions a business owner would want answered:",
+      dashboardDescription: "The dashboard brings four KPIs, product revenue, top customers, monthly sales trends, web channel usage, and regional revenue together on one page.",
       businessQuestions: [
         "Which paper type generates the highest revenue?",
         "Who are the top ten customers by revenue?",
@@ -198,23 +202,28 @@ export const portfolioData = {
         "How many accounts does each sales rep manage?",
         "What is the total revenue per region?"
       ],
-      datasetInfo: "A training dataset with five relational tables: accounts, orders, region, sales reps, and web events. Accounts contains company and sales-rep details; orders contains order dates, quantities, and sales amounts; web events records visit dates and acquisition channels.",
+      datasetInfo: "The training dataset was provided to teach SQL and was already well organized. It contains five relational tables:",
       dataDictionary: [
-        "Accounts: customer company ID and name, website, location (latitude and longitude), primary contact, and assigned sales rep.",
-        "Orders: order ID, account ID, date and time, quantities by paper type, total quantity, and sales amounts by paper type and overall.",
-        "Region: region ID and name (Northeast, Southeast, West, or Midwest).",
-        "Sales reps: rep ID and name, and the region they work in.",
-        "Web events: event ID, account ID, date and time, and acquisition channel (for example, direct, Facebook, organic, or AdWords)."
+        "Accounts (one row per customer company): id, name, website, lat and long (company location), primary_poc (main contact), and sales_rep_id (the rep who manages the account).",
+        "Orders (one row per order): id, account_id, occurred_at (order date and time), standard_qty, gloss_qty, poster_qty (units of each paper), total (total units), standard_amt_usd, gloss_amt_usd, poster_amt_usd (sales value by paper type), and total_amt_usd (total order value).",
+        "Region: id and name (Northeast, Southeast, West, or Midwest).",
+        "Sales reps: id, name, and region_id (the region the rep works in).",
+        "Web events (one row per website visit): id, account_id, occurred_at, and channel (how the visitor arrived, such as direct, Facebook, organic, or AdWords)."
       ],
+      dataPreparationDescription: "The dataset was provided as a training file to teach SQL and was already well organized, so no cleaning was needed. I used it as given to write the SQL queries and build the dashboard.",
       dataPreparation: [
         "The training dataset was already organized, so no additional data cleaning was needed."
       ],
       tools: ["PostgreSQL", "SQL Queries", "Power BI", "DAX Measures", "Data Modeling"],
+      toolDescriptions: [
+        "SQL: used to query the data and answer each business question.",
+        "Power BI: used to build the dashboard and present the results visually."
+      ],
       kpis: [
-        { label: "Total Revenue", value: "$23.14M", change: "+14.2% YoY" },
-        { label: "Total Orders", value: "~7,000", change: "Multi-Year" },
-        { label: "Total Customers", value: "351", change: "Accounts" },
-        { label: "Avg. Order Value", value: "$3.35K", change: "+7.1% YoY" }
+        { label: "Total Revenue", value: "$23.14M", description: "The total money made from sales. It shows how big and active the business is." },
+        { label: "Total Orders", value: "7K", description: "The number of orders placed. It shows how often customers buy." },
+        { label: "Total Customers", value: "351", description: "The number of customers who bought. It shows the size of the customer base." },
+        { label: "Average Order Value", value: "$3.35K", description: "The average spent per order. It helps show whether to find new customers or encourage current customers to spend more." }
       ],
       highlights: [
         "Queried the relational dataset with SQL to answer ten business questions.",
@@ -232,21 +241,24 @@ JOIN region r ON r.id = s.region_id
 GROUP BY 1, 2
 ORDER BY total_revenue DESC;`
       ],
+      sqlSnippetDescriptions: [
+        "Joins sales reps, accounts, orders, and regions, then calculates order counts and revenue for each sales rep and region."
+      ],
       insights: [
         "Standard paper generated the most revenue at $9.67M, compared with $7.59M for gloss and $5.88M for poster paper.",
         "The Northeast had the highest regional revenue ($7.7M) and the most customers; the Midwest had the lowest revenue ($3.7M).",
         "Pacific Life had the highest average order value at $19,639.",
         "Monthly sales rose from about $1.3M in January to just over $3M in December.",
-        "Direct was the most-used web channel, with about 5,000 visits. These are visits, not confirmed purchases.",
+        "Direct visits led with about 5,000, followed by Facebook (967), organic (952), and AdWords (908). These are visits, not confirmed purchases.",
         "Georgina managed 15 accounts while other reps managed 11 each; account counts alone do not establish an uneven workload."
       ],
       recommendations: [
-        "Prioritize standard paper in advertising and sales outreach, and test bulk-order discounts.",
-        "Target the Northeast with offers for existing and new customers, then track revenue, order counts, and average order value.",
-        "Investigate whether the Midwest's lower revenue reflects fewer customers or smaller orders before choosing a promotion.",
-        "Check whether the December sales peak repeats each year; if it does, plan promotions and inventory ahead of time.",
-        "Improve organic search visibility and explore relevant links from other websites to reach customers through more channels.",
-        "Compare revenue per sales rep before making account assignments to balance workload."
+        "Focus advertising and sales calls on standard paper, and offer bulk-order discounts to encourage larger orders.",
+        "Grow the Northeast with targeted offers, loyalty or bulk-order discounts for top accounts, and a first-order discount for new customers. Track revenue, orders, and average order value for a few months, then keep what works.",
+        "Check whether the Midwest has fewer customers or smaller orders. If customers are few, run advertising and sales visits with a first-order promotion; if orders are small, offer bulk-order discounts.",
+        "Check whether the December peak repeats each year. If it does, run a pre-December offer and stock up in advance.",
+        "Improve the website's Google rankings and ask other websites to link to the business to reach new customers.",
+        "Compare revenue per sales rep before moving accounts, and rebalance the team only if the workload is uneven."
       ]
     },
     {

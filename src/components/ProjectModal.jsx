@@ -1,6 +1,196 @@
 import React, { useState } from 'react';
 import { X, Copy, Check, CheckCircle2 } from 'lucide-react';
 
+function GlobalSuperstoreDocumentation({ project }) {
+  return (
+    <div className="global-superstore-documentation">
+      <section className="project-doc-section">
+        <h3>1. Project Overview</h3>
+        <p>{project.summary}</p>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>2. Business Overview</h3>
+        <p>{project.businessOverview}</p>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>3. Business Problem</h3>
+        <p>The task was to understand sales performance and forecast sales for the next seven days. The dashboard answers these questions:</p>
+        <ul className="timeline-bullets-list">
+          {project.businessQuestions.map((question) => (
+            <li key={question}>{question}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>4. Dashboard Preview</h3>
+        <div className="modal-img-container">
+          <img
+            src={project.image}
+            alt={project.title}
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+          />
+        </div>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>5. Tools Used</h3>
+        <p>{project.toolsDescription}</p>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>6. Dataset Information and Data Dictionary</h3>
+        <p>{project.datasetInfo}</p>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>7. Data Cleaning Steps</h3>
+        <p>The data was cleaned in Power BI before building the dashboard, because errors can lead to incorrect numbers and decisions.</p>
+        <ul className="timeline-bullets-list">
+          {project.dataPreparation.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>8. KPIs</h3>
+        <div className="project-kpi-grid">
+          {project.kpis.map((kpi) => (
+            <div key={kpi.label} className="project-kpi-card">
+              <div className="project-kpi-label">{kpi.label}</div>
+              <div className="project-kpi-num">{kpi.value}</div>
+              <p className="project-kpi-desc">{kpi.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>9. Key Findings</h3>
+        <ul className="timeline-bullets-list">
+          {project.insights.map((insight) => (
+            <li key={insight}>{insight}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>10. Recommendations</h3>
+        <ul className="timeline-bullets-list">
+          {project.recommendations.map((recommendation) => (
+            <li key={recommendation}>{recommendation}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function ParchPoseyDocumentation({ project }) {
+  return (
+    <div className="parch-posey-documentation">
+      <section className="project-doc-section">
+        <h3>1. Project Overview</h3>
+        <p>{project.summary}</p>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>2. Business Overview</h3>
+        <p>{project.businessOverview}</p>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>3. Business Problem</h3>
+        <p>{project.businessProblem}</p>
+        <ul className="timeline-bullets-list">
+          {project.businessQuestions.map((question) => (
+            <li key={question}>{question}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>4. Dashboard Preview</h3>
+        <p>{project.dashboardDescription}</p>
+        <div className="modal-img-container">
+          <img
+            src={project.image}
+            alt={project.title}
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+          />
+        </div>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>5. Tools Used</h3>
+        <ul className="timeline-bullets-list">
+          {project.toolDescriptions.map((description) => (
+            <li key={description}>{description}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>6. Dataset Information and Data Dictionary</h3>
+        <p>{project.datasetInfo}</p>
+        <ul className="timeline-bullets-list">
+          {project.dataDictionary.map((table) => (
+            <li key={table}>{table}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>7. Data Preparation</h3>
+        <p>{project.dataPreparationDescription}</p>
+        <p className="sql-query-note">Example SQL query:</p>
+        {project.sqlSnippets.map((snippet, index) => (
+          <div key={snippet}>
+            <pre className="code-block-box">
+              <code>{snippet}</code>
+            </pre>
+            <p className="sql-query-note">{project.sqlSnippetDescriptions[index]}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="project-doc-section">
+        <h3>8. KPIs</h3>
+        <div className="project-kpi-grid">
+          {project.kpis.map((kpi) => (
+            <div key={kpi.label} className="project-kpi-card">
+              <div className="project-kpi-label">{kpi.label}</div>
+              <div className="project-kpi-num">{kpi.value}</div>
+              <p className="project-kpi-desc">{kpi.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>9. Key Findings</h3>
+        <ul className="timeline-bullets-list">
+          {project.insights.map((insight) => (
+            <li key={insight}>{insight}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="project-doc-section">
+        <h3>10. Recommendations</h3>
+        <ul className="timeline-bullets-list">
+          {project.recommendations.map((recommendation) => (
+            <li key={recommendation}>{recommendation}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
 export default function ProjectModal({ project, onClose }) {
   const [activeTab, setActiveTab] = useState('overview');
   const [copiedIndex, setCopiedIndex] = useState(null);
@@ -32,13 +222,23 @@ export default function ProjectModal({ project, onClose }) {
               {project.badge}
             </span>
             <h2 style={{ fontSize: 'var(--text-xl)', fontWeight: 'var(--weight-bold)', color: 'var(--color-slate-900)' }}>
-              {project.title}
+              {project.id === 'global-superstore'
+                ? 'Documentation Of Global Superstore'
+                : project.id === 'parch-posey'
+                  ? 'Documentation Of Parch and Posey'
+                  : project.title}
             </h2>
             <div style={{ color: 'var(--color-primary-700)', fontWeight: 'var(--weight-semibold)', fontSize: 'var(--text-xs)', marginTop: '4px' }}>
               {project.role} • {project.period}
             </div>
           </div>
 
+          {project.id === 'global-superstore' ? (
+            <GlobalSuperstoreDocumentation project={project} />
+          ) : project.id === 'parch-posey' ? (
+            <ParchPoseyDocumentation project={project} />
+          ) : (
+            <>
           {/* Dashboard Preview Image */}
           <div className="modal-img-container">
             <img
@@ -209,11 +409,13 @@ export default function ProjectModal({ project, onClose }) {
               </pre>
             </div>
           )}
+            </>
+          )}
 
           {/* Modal Footer */}
           <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--color-slate-100)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              {project.tools.map((t, idx) => (
+              {project.id !== 'global-superstore' && project.id !== 'parch-posey' && project.tools.map((t, idx) => (
                 <span key={idx} className="tool-chip">{t}</span>
               ))}
             </div>
